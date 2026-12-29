@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Fieldwork | Justin Windham</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #172f2e;
+        --muted: #546865;
+        --paper: #f4f4ee;
+        --line: #dce2da;
+        --main: #126455;
+        --pale: #e1efe7;
+        --rust: #a74423;
+        --blue: #2c6191;
+        --soft: #fafbf7;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          15px/1.5 "Inter",
+          system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      input,
+      select {
+        min-width: 0;
+        max-width: 100%;
+        border: 1px solid #c6d0c8;
+        background: white;
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      button,
+      a,
+      select {
+        cursor: pointer;
+      }
+      button,
+      a {
+        transition: background 0.15s;
+      }
+      button {
+        background: white;
+        border: 1px solid var(--line);
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      button:hover {
+        background: #eef4ef;
+      }
+      :focus-visible {
+        outline: 3px solid #cc661d;
+        outline-offset: 3px;
+      }
+      a {
+        color: var(--main);
+      }
+      header {
+        background: #102f2c;
+        color: white;
+      }
+      .wrap {
+        width: min(1180px, 93%);
+        margin: auto;
+      }
+      nav,
+      .row,
+      .brand,
+      .actions,
+      .pair,
+      .tag,
+      .day,
+      .stat,
+      .totals {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .row,
+      nav,
+      .day {
+        justify-content: space-between;
+      }
+      nav {
+        min-height: 78px;
+        gap: 22px;
+      }
+      .brand {
+        font-size: 16px;
+        font-weight: 650;
+        letter-spacing: -0.4px;
+        white-space: nowrap;
+      }
+      .brand svg {
+        width: 42px;
+        height: 42px;
+      }
+      nav .actions {
+        gap: 3px;
+      }
+      nav a,
+      nav button {
+        padding: 10px 19px;
+        font-size: 14px;
+        border-radius: 7px;
+        color: #d9e7e2;
+        text-decoration: none;
+        font-weight: 550;
+        background: none;
+        border: none;
+      }
+      nav button {
+        padding: 8px 0 8px 4px;
+        font-size: 13px;
+      }
+      nav button:hover {
+        background: none;
+        text-decoration: underline;
+      }
+      nav a[aria-current],
+      nav a:hover {
+        color: white;
+        background: #31514b;
+      }
+      nav a[aria-current] {
+        box-shadow: inset 0 -2px #b9db9f;
+      }
+      .heading {
+        margin: 31px 0 25px;
+        flex-wrap: wrap;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        font-weight: normal;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+      h1 {
+        font-size: clamp(36px, 4vw, 50px);
+        margin: 7px 0 9px;
+      }
+      h2 {
+        font-size: 31px;
+      }
+      h3 {
+        font-weight: 650;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+      p,
+      small,
+      .muted {
+        color: var(--muted);
+      }
+      small {
+        font-size: 13px;
+      }
+      .label {
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--main);
+      }
+      .primary {
+        background: var(--main);
+        border-color: var(--main);
+        color: white;
+        padding: 12px 18px;
+      }
+      .primary:hover {
+        background: #104d42;
+      }
+      .panel,
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        box-shadow: 0 3px 5px #162f2604;
+      }
+      .panel {
+        padding: 24px;
+      }
+      .tag {
+        display: inline-flex;
+        padding: 5px 10px;
+        gap: 7px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 650;
+        background: var(--pale);
+        color: var(--main);
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .river,
+      .ledger {
+        display: grid;
+        grid-template-columns: 1.48fr 1fr;
+        gap: 20px;
+        align-items: stretch;
+      }
+      .river .panel:first-child {
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .map {
+        display: block;
+        flex: 1;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: #e9ead9;
+        min-height: 390px;
+      }
+      .map > svg,
+      .map canvas,
+      .markers {
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        position: absolute;
+      }
+      .map canvas {
+        opacity: 0.56;
+      }
+      .map .pin {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        border: 3px solid white;
+        padding: 0;
+        width: 31px;
+        height: 31px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: white;
+        background: #294945;
+        box-shadow: 0 2px 7px #183f4244;
+      }
+      .pin span {
+        position: absolute;
+        white-space: nowrap;
+        top: 33px;
+        padding: 4px 9px;
+        background: white;
+        color: var(--ink);
+        border-radius: 5px;
+        box-shadow: 0 2px 7px #183f4222;
+        font-size: 12px;
+      }
+      .pin[aria-pressed="true"],
+      .pin[aria-pressed="true"] span {
+        background: #a44020;
+        color: white;
+      }
+      .pin[aria-pressed="true"] {
+        outline: 6px solid #cb653742;
+      }
+      .pin:hover {
+        background: #176f5f;
+        z-index: 4;
+      }
+      .pin:focus-visible {
+        outline: 4px solid #222;
+      }
+      .rose,
+      .mapcaption {
+        position: absolute;
+        left: 17px;
+        top: 17px;
+        font-weight: 700;
+        font-size: 12px;
+        line-height: 1.25;
+        text-align: center;
+      }
+      .mapcaption {
+        top: auto;
+        bottom: 14px;
+        background: #ffffffe6;
+        padding: 6px 10px;
+        border-radius: 5px;
+        color: #364d48;
+        font-weight: 550;
+      }
+      .padrow {
+        padding: 17px 21px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 19px 0 17px;
+      }
+      .metric {
+        padding: 13px 15px;
+        border-radius: 11px;
+        background: #eff4f0;
+      }
+      .metric b,
+      .totals b {
+        display: block;
+        font-size: 26px;
+        letter-spacing: -1px;
+      }
+      .metric b span {
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .seg {
+        display: flex;
+        padding: 3px;
+        background: #eef2ed;
+        border-radius: 8px;
+      }
+      .seg button {
+        padding: 5px 12px;
+        font-size: 12px;
+        background: none;
+        border: none;
+        color: var(--muted);
+        border-radius: 6px;
+      }
+      .seg [aria-pressed="true"] {
+        background: white;
+        box-shadow: 0 1px 4px #102f2c18;
+        color: var(--main);
+      }
+      .chart {
+        display: block;
+        width: 100%;
+        margin: 9px 0 17px;
+      }
+      .day {
+        padding: 9px 0;
+        border-top: 1px solid #e4e9e4;
+        font-size: 14px;
+      }
+      .day span {
+        color: var(--muted);
+      }
+      .day .pair {
+        gap: 8px;
+        min-width: 116px;
+      }
+      .day svg {
+        width: 24px;
+        height: 24px;
+      }
+      footer {
+        display: flex;
+        gap: 14px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+        margin: 24px 0;
+        padding: 17px 0;
+        border-top: 1px solid #d5dbd3;
+      }
+      .totals {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 19px 0;
+        gap: 0;
+        margin-bottom: 22px;
+      }
+      .totals > div {
+        padding: 0 25px;
+        border-right: 1px solid var(--line);
+      }
+      .totals > div:last-child {
+        border: none;
+      }
+      .totals b {
+        margin-top: 3px;
+        font-size: 29px;
+      }
+      .green {
+        color: var(--main);
+      }
+      .orange {
+        color: var(--rust);
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 17px;
+      }
+      .lane {
+        background: #e7ebe4;
+        border-radius: 15px;
+        padding: 15px;
+      }
+      .lane h3 {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin: 4px 2px 17px;
+      }
+      .lane h3 small {
+        margin-left: auto;
+      }
+      .lane h3 span {
+        font-size: 12px;
+        border-radius: 7px;
+        background: #fafbf9;
+        padding: 2px 7px;
+      }
+      .card {
+        padding: 16px;
+        margin-top: 12px;
+        border-radius: 12px;
+      }
+      .avatar {
+        width: 39px;
+        height: 39px;
+        border-radius: 50%;
+        font-size: 13px;
+        display: grid;
+        place-items: center;
+        flex: none;
+        font-weight: 700;
+      }
+      .person {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .card .row {
+        margin: 16px 0 12px;
+      }
+      .card button,
+      .card select {
+        padding: 6px 9px;
+        font-size: 13px;
+      }
+      .card .actions {
+        border-top: 1px solid #edf0ed;
+        padding-top: 12px;
+        justify-content: space-between;
+        gap: 5px;
+      }
+      .card select {
+        border: none;
+        color: var(--main);
+        background: #f0f5f1;
+        font-weight: 600;
+      }
+      .card button {
+        border: none;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .empty {
+        padding: 26px 10px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .ledger {
+        grid-template-columns: 1.15fr 1fr;
+      }
+      .invoices {
+        padding: 9px;
+      }
+      .invoices h3 {
+        margin: 10px;
+      }
+      .bill {
+        width: 100%;
+        text-align: left;
+        padding: 16px 13px;
+        font-size: 15px;
+        border: 1px solid transparent;
+        border-top-color: #e7ebe6;
+        border-radius: 0;
+      }
+      .bill[aria-pressed="true"] {
+        border-color: #8ab7a5;
+        border-radius: 10px;
+        background: #edf6f0;
+      }
+      .bill small {
+        font-weight: 450;
+        display: block;
+        margin-top: 3px;
+      }
+      .bill b {
+        text-align: right;
+        white-space: nowrap;
+        font-size: 16px;
+      }
+      .bill .tag {
+        margin-top: 3px;
+        padding: 2px 8px;
+        font-size: 11px;
+      }
+      .late {
+        background: #fae6dc;
+        color: var(--rust);
+      }
+      .open {
+        background: #e1eaf6;
+        color: var(--blue);
+      }
+      .billDetail h2 {
+        margin: 14px 0 6px;
+      }
+      .progress {
+        height: 10px;
+        background: #e2eae5;
+        border-radius: 5px;
+        overflow: hidden;
+        margin: 10px 0;
+      }
+      .progress div {
+        height: 100%;
+        background: #20806c;
+      }
+      .due {
+        margin: 19px 0;
+      }
+      .due b {
+        font-size: 32px;
+        letter-spacing: -1px;
+      }
+      .history {
+        margin: 22px 0 10px;
+      }
+      .full {
+        width: 100%;
+      }
+      dialog {
+        width: min(430px, 94vw);
+        border: none;
+        padding: 25px;
+        border-radius: 16px;
+        color: inherit;
+      }
+      dialog::backdrop {
+        background: #0b2828a3;
+      }
+      dialog p {
+        margin: 14px 0;
+      }
+      form label {
+        display: grid;
+        gap: 5px;
+        margin: 13px 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      form .actions {
+        justify-content: flex-end;
+        margin-top: 23px;
+      }
+      .notice {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #123d36;
+        color: white;
+        box-shadow: 0 5px 15px #0002;
+        padding: 12px 18px;
+        border-radius: 8px;
+        width: max-content;
+        max-width: 92%;
+      }
+      .notice:empty {
+        display: none;
+      }
+      @media (max-width: 940px) {
+        .wrap {
+          width: 94%;
+        }
+        .lane {
+          padding: 8px;
+        }
+        .board {
+          gap: 9px;
+        }
+        .card {
+          padding: 12px;
+        }
+        .river {
+          grid-template-columns: 1.25fr 1fr;
+        }
+        .panel {
+          padding: 16px;
+        }
+        nav a {
+          padding: 10px 13px;
+        }
+        .invoices {
+          padding: 7px;
+        }
+        .bill {
+          padding: 14px 9px;
+        }
+      }
+      @media (max-width: 790px) {
+        nav {
+          flex-wrap: wrap;
+          gap: 11px;
+          padding: 14px 0 10px;
+        }
+        nav .actions {
+          order: 3;
+          width: 100%;
+        }
+        nav a {
+          flex: 1;
+          text-align: center;
+          padding: 10px 4px;
+          font-size: 13px;
+        }
+        .wrap {
+          width: 92%;
+        }
+        .heading {
+          margin: 21px 0 18px;
+        }
+        .heading p {
+          font-size: 14px;
+        }
+        .heading .actions {
+          width: 100%;
+          flex-wrap: wrap;
+          gap: 7px;
+        }
+        .heading .actions input {
+          flex: 1;
+          width: 130px;
+        }
+        .heading .actions select {
+          width: 100%;
+        }
+        .river,
+        .ledger,
+        .board {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .lane {
+          padding: 13px;
+        }
+        .map {
+          min-height: 0;
+          aspect-ratio: 1.18;
+        }
+        .pin span {
+          font-size: 10px;
+          padding: 3px 6px;
+          top: 29px;
+        }
+        .map .pin {
+          width: 28px;
+          height: 28px;
+        }
+        .mapcaption {
+          font-size: 10px;
+          bottom: 8px;
+          left: 8px;
+        }
+        .padrow {
+          padding: 12px 14px;
+        }
+        .totals > div {
+          padding: 0 9px;
+        }
+        .totals b {
+          font-size: clamp(15px, 4.3vw, 23px);
+          letter-spacing: -0.4px;
+        }
+        .totals small {
+          font-size: 12px;
+        }
+        .totals {
+          padding: 12px 0;
+          margin-bottom: 16px;
+        }
+        .bill {
+          font-size: 14px;
+        }
+        .bill b {
+          font-size: 14px;
+        }
+        .tag {
+          font-size: 11px;
+        }
+        .card {
+          padding: 15px;
+        }
+        footer {
+          gap: 5px;
+        }
+        .brand svg {
+          width: 32px;
+          height: 32px;
+        }
+        .brand {
+          gap: 8px;
+        }
+        .day {
+          font-size: 13px;
+        }
+        .heading .primary {
+          padding: 12px;
+        }
+        .metric {
+          padding: 11px;
+        }
+        .metric b {
+          font-size: 22px;
+        }
+      }
+      @media (max-width: 375px) {
+        .brand {
+          font-size: 14px;
+        }
+        .map {
+          aspect-ratio: 1.06;
+        }
+        .bill small {
+          font-size: 11px;
+        }
+        .padrow h3 {
+          font-size: 14px;
+        }
+        .padrow small {
+          font-size: 11px;
+        }
+        .day .pair {
+          min-width: 99px;
+        }
+        .totals > div {
+          padding: 0 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Portfolio demos">
+        <div class="brand">
+          <svg
+            viewBox="0 0 44 44"
+            fill="none"
+            stroke="#d3ecb9"
+            stroke-width="2.5"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 28L16 8l8 12 6-9 11 17M10 18l6 2 4-4M4 33q9-6 18-2t18-2M10 38q5-4 12-2t12 0"
+            /></svg
+          >Justin Windham
+        </div>
+        <div class="actions">
+          <a href="#river">River map</a><a href="#pipeline">Pipeline</a
+          ><a href="#invoices">Invoices</a>
+        </div>
+        <button id="reset">Reset demo</button>
+      </nav>
+    </header>
+    <div class="wrap">
+      <main id="view"></main>
+      <footer>
+        <span>Justin Windham &nbsp; / &nbsp; Web development portfolio</span
+        ><span>Fictional data · Changes stay in this tab until reload</span>
+      </footer>
+    </div>
+    <dialog id="editor" aria-labelledby="dialogTitle">
+      <form id="form"></form>
+    </dialog>
+    <div id="notice" class="notice" role="status"></div>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const view = $("view"),
+        editor = $("editor"),
+        form = $("form");
+      const money = (cents) =>
+        (cents / 100).toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+          minimumFractionDigits: cents % 100 ? 2 : 0,
+        });
+      const escapeText = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const sum = (rows, fn) => rows.reduce((total, row) => total + fn(row), 0);
+      const option = (label, value, active) =>
+        '<option value="' +
+        value +
+        '" ' +
+        (value === active ? "selected" : "") +
+        ">" +
+        label +
+        "</option>";
+      function heading(index, title, subtitle, tools = "") {
+        return `<div class="row heading"><div><div class="label">Demo 0${index} / 03</div><h1>${title}</h1><p>${subtitle}</p></div>${tools}</div>`;
+      }
+      function totals(items) {
+        return (
+          '<div class="totals">' +
+          items
+            .map(
+              ([label, value, tone]) =>
+                `<div><small>${label}</small><b class="${tone || ""}">${value}</b></div>`,
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      let timeout;
+      function notify(message) {
+        clearTimeout(timeout);
+        $("notice").textContent = message;
+        timeout = setTimeout(() => ($("notice").textContent = ""), 3000);
+      }
+      function modal(title, fields, action, save) {
+        form.innerHTML = `<h2 id="dialogTitle">${title}</h2>${fields}<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">${action}</button></div>`;
+        $("cancel").onclick = () => editor.close();
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          if (save(Object.fromEntries(new FormData(form))) !== false)
+            editor.close();
+        };
+        editor.showModal();
+      }
+      // River stations use the same coordinate system as the illustrated watershed.
+      const stations = [
+        {
+          name: "Alder Fork",
+          x: 21,
+          y: 18,
+          temp: 47,
+          wind: 8,
+          air: 58,
+          day: [952, 938, 944, 922, 910, 913, 899, 880, 894, 865, 856, 840],
+          week: [730, 790, 870, 915, 904, 952, 840],
+        },
+        {
+          name: "Slate Canyon",
+          x: 47,
+          y: 42,
+          temp: 51,
+          wind: 6,
+          air: 64,
+          day: [
+            1330, 1325, 1343, 1328, 1283, 1296, 1275, 1236, 1250, 1225, 1208,
+            1180,
+          ],
+          week: [1020, 1150, 1240, 1190, 1370, 1330, 1180],
+        },
+        {
+          name: "East Branch",
+          x: 78,
+          y: 20,
+          temp: 45,
+          wind: 11,
+          air: 54,
+          day: [248, 236, 240, 258, 266, 271, 269, 280, 275, 288, 284, 295],
+          week: [208, 215, 250, 240, 228, 248, 295],
+        },
+        {
+          name: "Willow Bend",
+          x: 73,
+          y: 69,
+          temp: 54,
+          wind: 4,
+          air: 69,
+          day: [
+            1623, 1654, 1683, 1676, 1714, 1717, 1698, 1660, 1671, 1653, 1635,
+            1625,
+          ],
+          week: [1850, 1720, 1770, 1620, 1690, 1623, 1625],
+        },
+        {
+          name: "Mill Bridge",
+          x: 26,
+          y: 70,
+          temp: 56,
+          wind: 9,
+          air: 72,
+          day: [
+            1807, 1830, 1825, 1840, 1880, 1903, 1876, 1864, 1890, 1923, 1970,
+            1985,
+          ],
+          week: [2020, 1892, 1714, 1783, 1845, 1807, 1985],
+        },
+      ];
+      let station = 1,
+        period = "day";
+      // Draw a synthetic elevation field. Each level crossing becomes a contour segment.
+      function terrain() {
+        const canvas = $("terrain"),
+          ctx = canvas.getContext("2d");
+        ctx.scale(2, 2);
+        const h = (x, y) =>
+          Math.cos(x / 63 + y / 56) +
+          Math.sin(y / 44 - x / 102) +
+          0.45 * Math.sin(x / 41 + y / 32) +
+          0.16 * Math.cos(x / 14 - y / 36) +
+          0.04 * Math.sin(y / 6 + x / 9);
+        const grid = Array.from({ length: 111 }, (_, j) =>
+          Array.from({ length: 151 }, (_, i) => h(i * 4, j * 4)),
+        );
+        ctx.strokeStyle = "#809379";
+        ctx.lineWidth = 0.63;
+        for (let level = -3; level < 3; level += 0.19) {
+          ctx.beginPath();
+          for (let j = 0; j < 110; j++)
+            for (let i = 0; i < 150; i++) {
+              const corners = [
+                grid[j][i],
+                grid[j][i + 1],
+                grid[j + 1][i + 1],
+                grid[j + 1][i],
+              ];
+              let start = true;
+              for (let k = 0; k < 4; k++) {
+                const a = corners[k],
+                  b = corners[(k + 1) % 4];
+                if (a < level === b < level) continue;
+                const t = (level - a) / (b - a),
+                  x = 4 * (i + [t, 1, 1 - t, 0][k]),
+                  y = 4 * (j + [0, t, 1, 1 - t][k]);
+                if (start) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+                start = !start;
+              }
+            }
+          ctx.stroke();
+        }
+      }
+      function river() {
+        view.innerHTML =
+          heading(
+            1,
+            "River conditions",
+            "Pick a station to compare flow, water temperature and local weather.",
+            `<div class="actions"><select id="site" aria-label="Selected station">${stations.map((s, i) => option(s.name, i, station)).join("")}</select></div>`,
+          ) +
+          `
+ <div class="river"><section class="panel"><div class="row padrow"><h3>Silverpine Basin</h3><small>5 stations · Sample map</small></div>
+ <div class="map">
+ <svg viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+ <rect width="600" height="440" fill="#e5e9d8"/>
+ <path d="M0 50L94 2 166 50 137 134 171 190 56 265 0 239ZM176 0H436L428 61 379 107 295 138 260 80 186 100ZM600 11V337L481 299 425 192 547 124ZM24 440L100 367 209 392 267 323 340 361 381 440" fill="#bdd3b7"/>
+ <path d="M0 150L116 111 140 204 87 229 92 323 0 340ZM316 0L273 98 373 131 424 48 490 0ZM600 287L500 293 494 174 600 129ZM245 440L226 395 345 339 430 440" fill="#a9c7ac" opacity=".68"/>
+ </svg><canvas width="1200" height="880" id="terrain" aria-hidden="true"></canvas>
+ <svg viewBox="0 0 600 440" preserveAspectRatio="none" fill="none" aria-hidden="true">
+ <path d="M-10 399Q136 340 121 262T230 179Q318 159 338 195T526 225L615 183" stroke="#fefbf1" stroke-width="6"/>
+ <path d="M-10 399Q136 340 121 262T230 179Q318 159 338 195T526 225L615 183" stroke="#bea886" stroke-width="1.6" stroke-dasharray="6 3"/>
+ <path d="M-5 20C141 -9 64 62 126 79S182 118 209 133 260 130 282 185 340 196 362 242" stroke="#479fb1" stroke-width="6"/>
+ <path d="M578 -5C499 20 538 80 468 88S468 157 404 162 401 224 362 242" stroke="#479fb1" stroke-width="4"/>
+ <path d="M-5 178Q51 191 85 263T156 308M409 440Q390 377 361 362T309 315M259 -4Q214 44 211 77T209 133" stroke="#66a9b9" stroke-width="2"/>
+ <path d="M362 240C399 257 430 246 438 304S493 338 482 375 430 366 421 342 370 286 309 315 231 261 208 282 209 326 156 308 116 298 107 333 16 341 37 439" stroke="#3388a3" stroke-width="10"/>
+ <path d="M362 240C399 257 430 246 438 304S493 338 482 375 430 366 421 342 370 286 309 315 231 261 208 282 209 326 156 308 116 298 107 333 16 341 37 439" stroke="#78c6d5" stroke-width="5"/>
+ </svg><div class="rose">N<br>▲</div><span class="mapcaption">Illustrative terrain</span><div class="markers">${stations.map((s, i) => `<button class="pin" style="left:${s.x}%;top:${s.y}%" data-id="${i}" aria-pressed="${station === i}">${i + 1}<span>${s.name}</span></button>`).join("")}</div></div></section>
+ <section class="panel" aria-live="polite" id="gauge"></section></div>`;
+        terrain();
+        $("site").onchange = (e) => selectSite(+e.target.value);
+        view
+          .querySelectorAll(".pin")
+          .forEach((pin) => (pin.onclick = () => selectSite(+pin.dataset.id)));
+        selectSite(station);
+      }
+      function selectSite(i) {
+        station = i;
+        $("site").value = i;
+        view
+          .querySelectorAll(".pin")
+          .forEach((pin) =>
+            pin.setAttribute("aria-pressed", +pin.dataset.id === i),
+          );
+        const s = stations[i],
+          values = s[period],
+          flow = values.at(-1),
+          delta = Math.round(100 * (flow / values[0] - 1));
+        const min = Math.min(...values),
+          max = Math.max(...values);
+        const points = values.map((v, k) => [
+          10 + (380 * k) / (values.length - 1),
+          15 + (71 * (max - v)) / (max - min || 1),
+        ]);
+        const line = points.map((p) => p.join(",")).join(" ");
+        const skies = ["Sunny", "Cloudy", "Showers"];
+        $("gauge").innerHTML =
+          `<div class="row"><div class="label">Station 0${i + 1}</div><span class="tag">${delta > 0 ? "+" : ""}${delta}% in ${period === "day" ? "24h" : "7d"}</span></div><h2>${s.name}</h2>
+ <div class="metrics"><div class="metric"><small>Streamflow</small><b>${flow.toLocaleString("en-US")} <span>cfs</span></b></div><div class="metric"><small>Water temp</small><b>${s.temp}°F</b></div></div>
+ <div class="row"><h3>Flow trend</h3><div class="seg"><button data-time="day" aria-pressed="${period === "day"}">24h</button><button data-time="week" aria-pressed="${period === "week"}">7d</button></div></div>
+ <svg class="chart" viewBox="0 0 400 126" role="img" aria-label="Flow from ${values[0]} to ${flow} cubic feet per second. Low ${min}, high ${max}.">
+ <defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#9acfc2"/><stop offset="1" stop-color="#eff8f4"/></linearGradient></defs>
+ <path d="M10 15H390M10 51H390M10 86H390" stroke="#d7e5de" stroke-dasharray="3 4"/>
+ <polygon points="10,98 ${line} 390,98" fill="url(#water)"/>
+ <polyline points="${line}" stroke="#126455" stroke-width="3" stroke-linejoin="round" fill="none"/>
+ <circle cx="390" cy="${points.at(-1)[1]}" r="5" fill="#126455" stroke="white" stroke-width="2"/>
+ <g fill="#546865" font-size="12"><text x="10" y="118">${period === "day" ? "24 hours" : "7 days"} ago</text><text x="200" text-anchor="middle" y="118">${min} – ${max} cfs</text><text text-anchor="end" x="390" y="118">Now</text></g></svg>
+ <h3 style="margin-bottom:8px">Weather outlook</h3>${[
+   "Today",
+   "Tomorrow",
+   "Day 3",
+ ]
+   .map((d, k) => {
+     const sky = (k + i) % 3;
+     return `<div class="day"><b>${d}</b><span class="pair"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${!sky ? '<circle cx="12" cy="12" r="5" fill="#f3bd50" stroke="#cf9027"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" stroke="#cf9027"/>' : '<path d="M6 16a4 4 0 010-8 6 6 0 0112 1 3.5 3.5 0 010 7Z" stroke="#638794" fill="#def0f3"/>'}${sky === 2 ? '<path d="M8 19l-1 2m6-2-1 2m6-2-1 2" stroke="#3388a3"/>' : ""}</svg>${skies[sky]}</span><b>${s.air + [0, -3, 2][k]}°F</b><span>${s.wind + k} mph</span></div>`;
+   })
+   .join("")}`;
+        $("gauge")
+          .querySelectorAll("button")
+          .forEach(
+            (btn) =>
+              (btn.onclick = () => {
+                period = btn.dataset.time;
+                selectSite(i);
+                $("gauge")
+                  .querySelector("[aria-pressed=true]")
+                  .focus({ preventScroll: true });
+              }),
+          );
+      }
+      // Studio pipeline. Keep money as integer cents throughout both studio demos.
+      const stages = ["Inquiry", "Proposal", "Booked"];
+      const colors = ["#31648e", "#a04a2a", "#126455"],
+        tints = ["#e2edf7", "#fae8dc", "#d9ede4"];
+      const demoLeads = [
+        ["Juniper House", "Brand session", 850, 0],
+        ["Rowan Ellis", "Family portraits", 375, 0],
+        ["Avery Hale", "Wedding", 2600, 1],
+        ["Bluebird Coffee", "Brand session", 950, 1],
+        ["Finch & Co.", "Team headshots", 1200, 2],
+        ["Morgan Reed", "Elopement", 1800, 2],
+      ];
+      const demoBills = [
+        ["Cedar Row", "Wedding collection", 2400, 720, "Jun 24"],
+        ["Harbor Studio", "Product photography", 1250, 500, "Jun 12"],
+        ["Aspen Press", "Editorial portraits", 675, 675, "Jun 15"],
+        ["Summit Hall", "Event coverage", 900, 0, "Jun 30"],
+        ["Wren Taylor", "Family session", 375, 375, "Jun 14"],
+      ];
+      let leads, bills, selected, filter;
+      function reset() {
+        leads = demoLeads.map(([name, project, price, stage]) => ({
+          name,
+          project,
+          value: price * 100,
+          stage,
+        }));
+        bills = demoBills.map(([name, project, price, paid, due], i) => ({
+          name,
+          project,
+          total: price * 100,
+          due,
+          number: 1048 - i,
+          payments: paid
+            ? [{ amount: paid * 100, date: "Jun " + (5 + i) }]
+            : [],
+        }));
+        selected = 0;
+        filter = "";
+        station = 1;
+        period = "day";
+      }
+      function pipeline() {
+        view.innerHTML =
+          heading(
+            2,
+            "Studio pipeline",
+            "Move inquiries from first contact to confirmed bookings.",
+            `<div class="actions"><input id="search" type="search" placeholder="Search leads" aria-label="Search leads" maxlength="80"><button id="create" class="primary">+ Add lead</button></div>`,
+          ) + '<div id="summary"></div><div class="board" id="board"></div>';
+        $("search").value = filter;
+        $("search").oninput = (e) => {
+          filter = e.target.value;
+          board();
+        };
+        $("create").onclick = () => editLead();
+        board();
+      }
+      function board() {
+        const matches = leads.filter((l) =>
+          (l.name + " " + l.project)
+            .toLowerCase()
+            .includes(filter.toLowerCase().trim()),
+        );
+        const valueOf = (items) => sum(items, (l) => l.value);
+        $("summary").innerHTML = totals([
+          ["Active leads", matches.filter((l) => l.stage !== 2).length],
+          ["Open value", money(valueOf(matches.filter((l) => l.stage !== 2)))],
+          [
+            "Booked",
+            money(valueOf(matches.filter((l) => l.stage === 2))),
+            "green",
+          ],
+        ]);
+        $("board").innerHTML = stages
+          .map((stage, i) => {
+            const items = matches.filter((l) => l.stage === i);
+            return `<section class="lane"><h3><i class="dot" style="color:${colors[i]}"></i>${stage}<span>${items.length}</span><small>${money(valueOf(items))}</small></h3>${
+              items
+                .map((l) => {
+                  const id = leads.indexOf(l);
+                  const initials = l.name
+                    .split(/\s+/)
+                    .filter((n) => n !== "&")
+                    .slice(0, 2)
+                    .map((n) => Array.from(n)[0])
+                    .join("")
+                    .toUpperCase();
+                  return `<article class="card"><div class="pair"><div class="avatar" style="color:${colors[i]};background:${tints[i]}">${escapeText(initials)}</div><div class="person"><h3>${escapeText(l.name)}</h3><small>${escapeText(l.project)}</small></div></div>
+ <div class="row"><small>Project value</small><strong>${money(l.value)}</strong></div>
+ <div class="actions"><select data-lead="${id}" aria-label="Stage for ${escapeText(l.name)}">${stages.map((s, k) => option(s, k, i)).join("")}</select><button data-edit="${id}" aria-label="Edit ${escapeText(l.name)}">Edit</button></div></article>`;
+                })
+                .join("") ||
+              '<p class="empty">' +
+                (filter ? "No matching projects" : "No projects yet") +
+                "</p>"
+            }</section>`;
+          })
+          .join("");
+        $("board")
+          .querySelectorAll("select")
+          .forEach(
+            (s) =>
+              (s.onchange = () => {
+                const lead = leads[+s.dataset.lead];
+                lead.stage = +s.value;
+                board();
+                $("board")
+                  .querySelector('[data-lead="' + s.dataset.lead + '"]')
+                  .focus({ preventScroll: true });
+                notify(lead.name + " moved to " + stages[lead.stage]);
+              }),
+          );
+        $("board")
+          .querySelectorAll("button")
+          .forEach((b) => (b.onclick = () => editLead(+b.dataset.edit)));
+      }
+      const amountField = (label, max, initial = "") =>
+        `<label>${label}<input name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" max="${max / 100}" required value="${initial}" placeholder="0.00"></label>`;
+      function editLead(id) {
+        const lead = leads[id];
+        modal(
+          lead ? "Edit lead" : "Add a lead",
+          `<p>Use a fictional name for this demo.</p>
+ <label>Client name<input name="client" required pattern=".*\\S.*" maxlength="32" value="${escapeText(lead?.name || "")}"></label>
+ <label>Project<input name="project" required pattern=".*\\S.*" maxlength="42" value="${escapeText(lead?.project || "")}"></label>
+ ${amountField("Project value (USD)", 9999999, lead ? lead.value / 100 : "")}
+ <label>Stage<select name="stage">${stages.map((s, i) => option(s, i, lead?.stage || 0)).join("")}</select></label>`,
+          lead ? "Save changes" : "Add lead",
+          (data) => {
+            const next = {
+              name: data.client.trim(),
+              project: data.project.trim(),
+              stage: +data.stage,
+              value: Math.round(Number(data.amount) * 100),
+            };
+            if (lead) leads[id] = next;
+            else leads.unshift(next);
+            filter = "";
+            pipeline();
+            notify(lead ? "Changes saved" : "Lead added");
+          },
+        );
+      }
+      // Fixed dates keep the fictional ledger reproducible on every visit.
+      const asOf = "Jun 18";
+      const paid = (b) => sum(b.payments, (p) => p.amount);
+      const balance = (b) => b.total - paid(b);
+      const statusOf = (b) =>
+        !balance(b)
+          ? "Paid"
+          : b.due < asOf
+            ? "Overdue"
+            : paid(b)
+              ? "Partial"
+              : "Open";
+      function invoices() {
+        const b = bills[selected],
+          current = paid(b),
+          remaining = balance(b);
+        const percent = Math.floor((100 * current) / b.total);
+        view.innerHTML =
+          heading(
+            3,
+            "Invoice tracker",
+            "Record a sample payment and watch the outstanding balance change.",
+            `<span class="tag">Sample ledger · ${asOf}, 2026</span>`,
+          ) +
+          totals([
+            ["Collected", money(sum(bills, paid)), "green"],
+            ["Outstanding", money(sum(bills, balance))],
+            [
+              "Overdue",
+              money(
+                sum(
+                  bills.filter((row) => statusOf(row) === "Overdue"),
+                  balance,
+                ),
+              ),
+              "orange",
+            ],
+          ]) +
+          `<div class="ledger"><section class="panel invoices"><h3>All invoices</h3>${bills
+            .map((row, i) => {
+              const status = statusOf(row);
+              return `<button class="row bill" data-bill="${i}" aria-pressed="${selected === i}" aria-controls="details"><span>${row.name}<small>#${row.number} · Due ${row.due}</small></span><b>${money(row.total)}<br><span class="tag ${status === "Overdue" ? "late" : status === "Open" ? "open" : ""}">${status}</span></b></button>`;
+            })
+            .join("")}</section>
+ <section class="panel billDetail" id="details" aria-live="polite">
+ <div class="row"><div class="label">Invoice #${b.number}</div><small>Due ${b.due}, 2026</small></div>
+ <h2>${b.name}</h2><p>${b.project}</p>
+ <div class="row due"><span>Balance due</span><b>${money(remaining)}</b></div>
+ <div class="progress"><div style="width:${percent}%"></div></div>
+ <div class="row"><small>${money(current)} of ${money(b.total)} paid</small><strong class="green">${percent}%</strong></div>
+ <h3 class="history">Payment history</h3>
+ ${b.payments.map((p, i) => `<div class="day"><span>${p.date}</span><span>Payment ${i + 1}</span><b>${money(p.amount)}</b></div>`).join("") || "<p>No payments recorded.</p>"}
+ <div style="margin-top:19px">${remaining ? '<button class="primary full" id="pay">Record sample payment</button>' : '<span class="tag">Paid in full</span>'}</div>
+ <small style="display:block;margin-top:10px">Simulation only. No charges or emails.</small>
+ </section></div>`;
+        view.querySelectorAll("[data-bill]").forEach(
+          (btn) =>
+            (btn.onclick = () => {
+              selected = +btn.dataset.bill;
+              invoices();
+              view
+                .querySelector("[aria-pressed=true]")
+                .focus({ preventScroll: true });
+              if (matchMedia("(max-width:790px)").matches)
+                $("details").scrollIntoView({ block: "nearest" });
+            }),
+        );
+        if (remaining)
+          $("pay").onclick = () =>
+            modal(
+              "Record payment",
+              `<p>${b.name} · #${b.number}<br>Enter up to ${money(remaining)}. No real money moves.</p>${amountField("Payment amount (USD)", remaining)}<button type="button" id="full">Use full balance</button>`,
+              "Record payment",
+              (data) => {
+                const amount = Math.round(Number(data.amount) * 100);
+                if (
+                  !Number.isSafeInteger(amount) ||
+                  amount < 1 ||
+                  amount > balance(b)
+                )
+                  return false;
+                b.payments.push({ date: asOf, amount });
+                invoices();
+                notify(
+                  balance(b) ? money(amount) + " recorded" : "Paid in full",
+                );
+              },
+            );
+      }
+      function render() {
+        if (editor.open) editor.close();
+        $("notice").textContent = "";
+        const pages = { river, pipeline, invoices };
+        const page = Object.hasOwn(pages, location.hash.slice(1))
+          ? location.hash.slice(1)
+          : "river";
+        document.querySelectorAll("nav a").forEach((link) => {
+          if (link.hash === "#" + page)
+            link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        pages[page]();
+        document.title =
+          view.querySelector("h1").textContent + " | Justin Windham";
+      }
+      form.addEventListener("click", (e) => {
+        if (e.target.id === "full")
+          form.elements.amount.value = form.elements.amount.max;
+      });
+      $("reset").onclick = () =>
+        modal(
+          "Reset all demos?",
+          "<p>Restore the five stations, original leads and sample payments. This clears your edits in this tab.</p>",
+          "Reset demos",
+          () => {
+            reset();
+            render();
+            notify("Demo data restored");
+          },
+        );
+      window.addEventListener("hashchange", () => {
+        render();
+        window.scrollTo(0, 0);
+      });
+      reset();
+      render();
+    </script>
+  </body>
+</html>
